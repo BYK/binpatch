@@ -65,6 +65,7 @@ overridden ones:
 | `patches-dir` | `patches` | Where patches are written / read. |
 | `binary-glob` | `*` | Selects binaries to diff (e.g. `lore-*`). |
 | `max-ratio` | `50` | Size-gate percentage. |
+| `release-tag-prefix` | `""` | generate-release: only consider releases whose tag starts with this prefix (e.g. `cli@`). |
 | `from-version` | `""` | publish-ghcr: the previous version the patches diff against. Pass from `generate-ghcr.outputs.from-version` so the annotation matches the actual source. When empty, falls back to registry re-derive. |
 | `zig-bsdiff-version` / `zig-bsdiff-sha256` | pinned | Encoder, SHA-verified. |
 | `oras-version` / `oras-sha256` | pinned | OCI client, SHA-verified. |
