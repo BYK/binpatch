@@ -144,6 +144,7 @@ No additional inputs beyond the common table. `patches-dir`,
 |-------|----------|---------|-------------|
 | `github-repo` | no | `${{ github.repository }}` | `<owner>/<repo>` for the GitHub Releases API |
 | `github-token` | yes | — | Token with `repo` scope |
+| `release-tag-prefix` | no | `""` | Only diff against releases whose tag starts with this prefix, e.g. `cli@` in a repository that releases several packages |
 | `artifacts-dir` | no | `patches` | Where to write release-ready artifacts |
 
 > All other inputs from the common table apply. Inputs not used in
@@ -187,8 +188,8 @@ oras repo tags <registry>/<repo> | grep '^nightly-[0-9]' | sort -V
 ```
 
 `generate-release` mode does **not** need a `version` input — it
-queries the GitHub Releases API to find the most recent release and
-diffs against it.
+queries the GitHub Releases API to find the most recent stable release
+(whose tag starts with `release-tag-prefix`, when set) and diffs against it.
 
 ## Size budget
 

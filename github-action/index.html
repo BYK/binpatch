@@ -280,6 +280,12 @@ the generate and publish jobs.</p>
 <td>Token with <code dir="auto">repo</code> scope</td>
 </tr>
 <tr>
+<td><code dir="auto">release-tag-prefix</code></td>
+<td>no</td>
+<td><code dir="auto">""</code></td>
+<td>Only diff against releases whose tag starts with this prefix, e.g. <code dir="auto">cli@</code> in a repository that releases several packages</td>
+</tr>
+<tr>
 <td><code dir="auto">artifacts-dir</code></td>
 <td>no</td>
 <td><code dir="auto">patches</code></td>
@@ -333,8 +339,8 @@ previous nightly version is itself stored as an OCI tag
 automatically:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">oras repo tags &lt;registry&gt;/&lt;repo&gt; | grep '^nightly-[0-9]' | sort -V</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="oras repo tags <registry>/<repo> | grep &#x27;^nightly-[0-9]&#x27; | sort -V"><div></div></button></div></figure></div>
 <p><code dir="auto">generate-release</code> mode does <strong>not</strong> need a <code dir="auto">version</code> input — it
-queries the GitHub Releases API to find the most recent release and
-diffs against it.</p>
+queries the GitHub Releases API to find the most recent stable release
+(whose tag starts with <code dir="auto">release-tag-prefix</code>, when set) and diffs against it.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="size-budget">Size budget</h2><a class="sl-anchor-link" href="#size-budget"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Size budget”</span></a></div>
 <p>The Action enforces a per-patch size budget:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">patch_size ≤ max-ratio × gz_binary_size</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="patch_size ≤ max-ratio × gz_binary_size"><div></div></button></div></figure></div>
