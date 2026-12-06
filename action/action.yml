@@ -46,6 +46,13 @@ inputs:
       to the current repository.
     required: false
     default: ${{ github.repository }}
+  release-tag-prefix:
+    description: >-
+      generate-release: only consider GitHub Releases whose tag starts with
+      this prefix, e.g. 'cli@' in a repository that releases several packages.
+      Empty (default) considers every stable release.
+    required: false
+    default: ""
   new-binaries-dir:
     description: >-
       Directory holding the freshly built UNCOMPRESSED binaries (patch sources
@@ -287,10 +294,14 @@ runs:
         GH_TOKEN: ${{ inputs.github-token }}
         GH_REPO: ${{ inputs.github-repo }}
         NEW_GZ_DIR: ${{ inputs.new-gz-dir }}
+        RELEASE_TAG_PREFIX: ${{ inputs.release-tag-prefix }}
       run: |
         set -euo pipefail
-        PREV_TAG=$(gh api "repos/${GH_REPO}/releases?per_page=5" \
-          --jq '[.[] | select(.prerelease == false and .draft == false)] | .[0].tag_name // empty')
+        # Newest stable release whose tag starts with RELEASE_TAG_PREFIX. A
+        # full page, so releases of other packages in the same repository
+        # don't push the previous one out of the window.
+        PREV_TAG=$(gh api "repos/${GH_REPO}/releases?per_page=100" \
+          --jq '[.[] | select(.prerelease == false and .draft == false and (.tag_name | startswith(env.RELEASE_TAG_PREFIX)))] | .[0].tag_name // empty')
 
         if [ -z "$PREV_TAG" ]; then
           echo "No previous stable release found -- skipping patch generation"
